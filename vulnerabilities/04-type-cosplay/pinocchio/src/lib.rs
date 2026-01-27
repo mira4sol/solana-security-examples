@@ -1,18 +1,22 @@
+//! Type Cosplay - Pinocchio Implementation
+//!
+//! This program demonstrates the type cosplay vulnerability
+//! using the Pinocchio framework (v0.10.1).
+
 #![no_std]
 
 use pinocchio::{AccountView, Address, ProgramResult};
+use pinocchio_pubkey::declare_id;
 use solana_program_error::ProgramError;
 
-pub mod secure;
-pub mod vulnerable;
+pub mod constants;
+pub mod instructions;
+pub mod state;
 
-pub const WITHDRAW_VULNERABLE: u8 = 0;
-pub const WITHDRAW_SECURE: u8 = 1;
+pub use constants::*;
+pub use state::*;
 
-pub const VAULT_DISCRIMINATOR: [u8; 8] = [0x56, 0x41, 0x55, 0x4c, 0x54, 0x5f, 0x5f, 0x5f];
-pub const USER_DISCRIMINATOR: [u8; 8] = [0x55, 0x53, 0x45, 0x52, 0x5f, 0x5f, 0x5f, 0x5f];
-
-pub const ERROR_INVALID_TYPE: u32 = 0;
+declare_id!("11111111111111111111111111111114");
 
 #[cfg(not(feature = "no-entrypoint"))]
 mod entrypoint {
@@ -24,12 +28,15 @@ mod entrypoint {
 pub fn process_instruction(
     _program_id: &Address,
     accounts: &[AccountView],
-    data: &[u8],
+    instruction_data: &[u8],
 ) -> ProgramResult {
-    let (&disc, rest) = data.split_first().ok_or(ProgramError::InvalidInstructionData)?;
-    match disc {
-        WITHDRAW_VULNERABLE => vulnerable::process(accounts, rest),
-        WITHDRAW_SECURE => secure::process(accounts, rest),
+    let (&discriminator, data) = instruction_data
+        .split_first()
+        .ok_or(ProgramError::InvalidInstructionData)?;
+
+    match discriminator {
+        WITHDRAW_VULNERABLE => instructions::vulnerable::withdraw(accounts, data),
+        WITHDRAW_SECURE => instructions::secure::withdraw(accounts, data),
         _ => Err(ProgramError::InvalidInstructionData),
     }
 }

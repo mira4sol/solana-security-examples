@@ -15,6 +15,7 @@ test-sbf = []
 
 [dependencies]
 pinocchio = { workspace = true }
+pinocchio-pubkey = { workspace = true }
 solana-program-error = { workspace = true }
 
 [dev-dependencies]

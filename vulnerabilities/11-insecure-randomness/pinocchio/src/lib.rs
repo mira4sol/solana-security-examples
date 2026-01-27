@@ -1,13 +1,22 @@
+//! Insecure Randomness - Pinocchio Implementation
+//!
+//! This program demonstrates the insecure randomness vulnerability
+//! using the Pinocchio framework (v0.10.1).
+
 #![no_std]
 
 use pinocchio::{AccountView, Address, ProgramResult};
+use pinocchio_pubkey::declare_id;
 use solana_program_error::ProgramError;
 
-pub mod secure;
-pub mod vulnerable;
+pub mod constants;
+pub mod instructions;
+pub mod state;
 
-pub const PLAY_VULNERABLE: u8 = 0;
-pub const PLAY_SECURE: u8 = 1;
+pub use constants::*;
+pub use state::*;
+
+declare_id!("1111111111111111111111111111111B");
 
 #[cfg(not(feature = "no-entrypoint"))]
 mod entrypoint {
@@ -19,12 +28,15 @@ mod entrypoint {
 pub fn process_instruction(
     _program_id: &Address,
     accounts: &[AccountView],
-    data: &[u8],
+    instruction_data: &[u8],
 ) -> ProgramResult {
-    let (&disc, _rest) = data.split_first().ok_or(ProgramError::InvalidInstructionData)?;
-    match disc {
-        PLAY_VULNERABLE => vulnerable::process(accounts),
-        PLAY_SECURE => secure::process(accounts),
+    let (&discriminator, _data) = instruction_data
+        .split_first()
+        .ok_or(ProgramError::InvalidInstructionData)?;
+
+    match discriminator {
+        PLAY_VULNERABLE => instructions::vulnerable::play(accounts),
+        PLAY_SECURE => instructions::secure::play(accounts),
         _ => Err(ProgramError::InvalidInstructionData),
     }
 }

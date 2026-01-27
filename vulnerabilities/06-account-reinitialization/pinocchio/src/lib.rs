@@ -1,16 +1,22 @@
+//! Account Reinitialization - Pinocchio Implementation
+//!
+//! This program demonstrates the account reinitialization vulnerability
+//! using the Pinocchio framework (v0.10.1).
+
 #![no_std]
 
 use pinocchio::{AccountView, Address, ProgramResult};
+use pinocchio_pubkey::declare_id;
 use solana_program_error::ProgramError;
 
-pub mod secure;
-pub mod vulnerable;
+pub mod constants;
+pub mod instructions;
+pub mod state;
 
-pub const INIT_VULNERABLE: u8 = 0;
-pub const INIT_SECURE: u8 = 1;
+pub use constants::*;
+pub use state::*;
 
-pub const VAULT_DISCRIMINATOR: [u8; 8] = [0x52, 0x45, 0x49, 0x4e, 0x49, 0x54, 0x5f, 0x5f];
-pub const ERROR_ALREADY_INITIALIZED: u32 = 0;
+declare_id!("11111111111111111111111111111116");
 
 #[cfg(not(feature = "no-entrypoint"))]
 mod entrypoint {
@@ -22,12 +28,15 @@ mod entrypoint {
 pub fn process_instruction(
     _program_id: &Address,
     accounts: &[AccountView],
-    data: &[u8],
+    instruction_data: &[u8],
 ) -> ProgramResult {
-    let (&disc, rest) = data.split_first().ok_or(ProgramError::InvalidInstructionData)?;
-    match disc {
-        INIT_VULNERABLE => vulnerable::process(accounts, rest),
-        INIT_SECURE => secure::process(accounts, rest),
+    let (&discriminator, data) = instruction_data
+        .split_first()
+        .ok_or(ProgramError::InvalidInstructionData)?;
+
+    match discriminator {
+        INIT_VULNERABLE => instructions::vulnerable::initialize(accounts, data),
+        INIT_SECURE => instructions::secure::initialize(accounts, data),
         _ => Err(ProgramError::InvalidInstructionData),
     }
 }

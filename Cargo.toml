@@ -23,6 +23,7 @@ repository = "https://github.com/solana-security-examples"
 
 [workspace.dependencies]
 pinocchio = "0.10.1"
+pinocchio-pubkey = "0.3"
 pinocchio-log = "0.4"
 solana-program-error = "3.0"
 mollusk-svm = "0.0.12"

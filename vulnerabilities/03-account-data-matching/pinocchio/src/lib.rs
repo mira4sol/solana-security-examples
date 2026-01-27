@@ -1,19 +1,22 @@
+//! Account Data Matching - Pinocchio Implementation
+//!
+//! This program demonstrates the account data matching vulnerability
+//! using the Pinocchio framework (v0.10.1).
+
 #![no_std]
 
 use pinocchio::{AccountView, Address, ProgramResult};
+use pinocchio_pubkey::declare_id;
 use solana_program_error::ProgramError;
 
-pub mod secure;
-pub mod vulnerable;
+pub mod constants;
+pub mod instructions;
+pub mod state;
 
-pub const DEPOSIT_VULNERABLE: u8 = 0;
-pub const DEPOSIT_SECURE: u8 = 1;
+pub use constants::*;
+pub use state::*;
 
-pub const POOL_DISCRIMINATOR: [u8; 8] = [0x50, 0x4f, 0x4f, 0x4c, 0x5f, 0x5f, 0x5f, 0x5f];
-pub const POOL_SIZE: usize = 8 + 32 + 32 + 8 + 1; // disc + authority + mint + balance + bump
-
-pub const ERROR_MINT_MISMATCH: u32 = 0;
-pub const ERROR_OWNER_MISMATCH: u32 = 1;
+declare_id!("11111111111111111111111111111113");
 
 #[cfg(not(feature = "no-entrypoint"))]
 mod entrypoint {
@@ -32,14 +35,8 @@ pub fn process_instruction(
         .ok_or(ProgramError::InvalidInstructionData)?;
 
     match discriminator {
-        DEPOSIT_VULNERABLE => vulnerable::process_deposit(accounts, data),
-        DEPOSIT_SECURE => secure::process_deposit(program_id, accounts, data),
+        DEPOSIT_VULNERABLE => instructions::vulnerable::deposit(accounts, data),
+        DEPOSIT_SECURE => instructions::secure::deposit(program_id, accounts, data),
         _ => Err(ProgramError::InvalidInstructionData),
     }
-}
-
-pub fn get_pool_mint(pool_data: &[u8]) -> Address {
-    let mut mint_bytes = [0u8; 32];
-    mint_bytes.copy_from_slice(&pool_data[40..72]);
-    Address::from(mint_bytes)
 }

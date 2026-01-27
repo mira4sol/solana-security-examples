@@ -1,14 +1,22 @@
+//! Duplicate Mutable Accounts - Pinocchio Implementation
+//!
+//! This program demonstrates the duplicate mutable accounts vulnerability
+//! using the Pinocchio framework (v0.10.1).
+
 #![no_std]
 
 use pinocchio::{AccountView, Address, ProgramResult};
+use pinocchio_pubkey::declare_id;
 use solana_program_error::ProgramError;
 
-pub mod secure;
-pub mod vulnerable;
+pub mod constants;
+pub mod instructions;
+pub mod state;
 
-pub const TRANSFER_VULNERABLE: u8 = 0;
-pub const TRANSFER_SECURE: u8 = 1;
-pub const ERROR_DUPLICATE: u32 = 0;
+pub use constants::*;
+pub use state::*;
+
+declare_id!("1111111111111111111111111111111A");
 
 #[cfg(not(feature = "no-entrypoint"))]
 mod entrypoint {
@@ -20,12 +28,15 @@ mod entrypoint {
 pub fn process_instruction(
     _program_id: &Address,
     accounts: &[AccountView],
-    data: &[u8],
+    instruction_data: &[u8],
 ) -> ProgramResult {
-    let (&disc, rest) = data.split_first().ok_or(ProgramError::InvalidInstructionData)?;
-    match disc {
-        TRANSFER_VULNERABLE => vulnerable::process(accounts, rest),
-        TRANSFER_SECURE => secure::process(accounts, rest),
+    let (&discriminator, data) = instruction_data
+        .split_first()
+        .ok_or(ProgramError::InvalidInstructionData)?;
+
+    match discriminator {
+        TRANSFER_VULNERABLE => instructions::vulnerable::transfer(accounts, data),
+        TRANSFER_SECURE => instructions::secure::transfer(accounts, data),
         _ => Err(ProgramError::InvalidInstructionData),
     }
 }
