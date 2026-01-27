@@ -1,0 +1,22 @@
+[package]
+name = "type-cosplay-pinocchio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[features]
+custom-heap = []
+custom-panic = []
+no-entrypoint = []
+test-sbf = []
+
+[dependencies]
+pinocchio = { workspace = true }
+solana-program-error = { workspace = true }
+
+[dev-dependencies]
+mollusk-svm = { workspace = true }
+solana-sdk = { workspace = true }

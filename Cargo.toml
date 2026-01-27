@@ -1,0 +1,39 @@
+[workspace]
+resolver = "2"
+members = [
+    "vulnerabilities/01-missing-signer-check/pinocchio",
+    "vulnerabilities/02-missing-owner-check/pinocchio",
+    "vulnerabilities/03-account-data-matching/pinocchio",
+    "vulnerabilities/04-type-cosplay/pinocchio",
+    "vulnerabilities/05-pda-bump-seed-canonicalization/pinocchio",
+    "vulnerabilities/06-account-reinitialization/pinocchio",
+    "vulnerabilities/07-arbitrary-cpi/pinocchio",
+    "vulnerabilities/08-integer-overflow/pinocchio",
+    "vulnerabilities/09-closing-accounts/pinocchio",
+    "vulnerabilities/10-duplicate-mutable-accounts/pinocchio",
+    "vulnerabilities/11-insecure-randomness/pinocchio",
+    "shared/pinocchio-utils",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/solana-security-examples"
+
+[workspace.dependencies]
+pinocchio = "0.10.1"
+pinocchio-log = "0.4"
+solana-program-error = "3.0"
+mollusk-svm = "0.0.12"
+solana-sdk = "2.1"
+
+[profile.release]
+overflow-checks = true
+lto = "fat"
+codegen-units = 1
+
+[profile.release.build-override]
+opt-level = 3
+incremental = false
+codegen-units = 1

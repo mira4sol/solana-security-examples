@@ -1,0 +1,36 @@
+{
+  "name": "solana-security-examples",
+  "version": "0.1.0",
+  "description": "Security vulnerability examples for Solana programs with Anchor and Pinocchio",
+  "scripts": {
+    "test": "./scripts/run-all-tests.sh",
+    "build": "./scripts/build-all.sh",
+    "verify": "./scripts/verify-examples.sh",
+    "test:anchor": "find vulnerabilities -name 'anchor' -type d -exec sh -c 'cd {} && anchor test' \\;",
+    "lint": "prettier --check ."
+  },
+  "devDependencies": {
+    "@coral-xyz/anchor": "^0.32.1",
+    "@solana/web3.js": "^1.95.0",
+    "@types/chai": "^4.3.11",
+    "@types/mocha": "^10.0.6",
+    "@types/node": "^20.10.0",
+    "chai": "^4.3.10",
+    "mocha": "^10.2.0",
+    "prettier": "^3.1.0",
+    "solana-bankrun": "^0.4.0",
+    "ts-mocha": "^10.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.0"
+  },
+  "keywords": [
+    "solana",
+    "security",
+    "anchor",
+    "pinocchio",
+    "blockchain",
+    "smart-contracts"
+  ],
+  "author": "",
+  "license": "MIT"
+}

@@ -1,0 +1,23 @@
+[package]
+name = "insecure-randomness-anchor"
+version = "0.1.0"
+description = "Demonstrates insecure randomness vulnerability in Anchor"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "insecure_randomness_anchor"
+
+[features]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+default = []
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+idl-build = ["anchor-lang/idl-build"]
+
+[dependencies]
+anchor-lang = "^0.32.1"
