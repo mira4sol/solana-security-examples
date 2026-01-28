@@ -48,7 +48,17 @@ for vuln_dir in "$ROOT_DIR"/vulnerabilities/*/anchor; do
         
         cd "$vuln_dir"
         if [ -f "Anchor.toml" ]; then
-            if anchor test 2>&1; then
+            yarn install --silent 2>/dev/null || true
+            anchor build 2>&1 || true
+            for so in target/sbpf-solana-solana/release/*.so; do
+                [ -f "$so" ] || continue
+                base=$(basename "$so")
+                if [ ! -f "target/deploy/$base" ]; then
+                    mkdir -p target/deploy
+                    cp "$so" "target/deploy/$base" || true
+                fi
+            done
+            if anchor test --skip-build 2>&1; then
                 echo -e "${GREEN}✓ $vuln_name (Anchor) passed${NC}"
                 ((PASSED++))
             else
