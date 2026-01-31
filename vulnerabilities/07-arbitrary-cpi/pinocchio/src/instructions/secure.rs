@@ -15,7 +15,7 @@
 use pinocchio::{AccountView, ProgramResult};
 use solana_program_error::ProgramError;
 
-use crate::{TOKEN_PROGRAM_ID, ERROR_INVALID_PROGRAM};
+use crate::{ERROR_INVALID_PROGRAM, TOKEN_PROGRAM_ID};
 
 pub fn transfer(accounts: &[AccountView], _data: &[u8]) -> ProgramResult {
     let [_from, _to, _authority, token_program] = accounts else {

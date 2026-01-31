@@ -1,0 +1,21 @@
+//! Constants for the Sysvar Account Validation example
+
+// Instruction discriminators
+pub const INITIALIZE: u8 = 0;
+pub const USE_CLOCK_VULNERABLE: u8 = 1;
+pub const USE_CLOCK_SECURE: u8 = 2;
+
+// Slot record account discriminator
+pub const SLOT_RECORD_DISCRIMINATOR: [u8; 8] = [0x53, 0x4c, 0x4f, 0x54, 0x5f, 0x5f, 0x5f, 0x5f]; // "SLOT___"
+
+// Clock sysvar ID (mainnet). Must match sysvar::clock::ID.
+pub const CLOCK_SYSVAR_ID: [u8; 32] = [
+    0x06, 0xa7, 0xd5, 0x19, 0x17, 0x5a, 0x9f, 0x96,
+    0x0f, 0x97, 0x99, 0x77, 0x79, 0xf3, 0x49, 0x43,
+    0x86, 0x4e, 0x7d, 0x3f, 0x84, 0x89, 0x5b, 0x37,
+    0x31, 0x31, 0x31, 0x31, 0x31, 0x31, 0x31, 0x31,
+];
+
+pub const ERROR_INVALID_ACCOUNT: u32 = 0;
+pub const ERROR_ALREADY_INIT: u32 = 1;
+pub const ERROR_INVALID_SYSVAR: u32 = 2;

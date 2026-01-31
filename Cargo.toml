@@ -12,6 +12,10 @@ members = [
     "vulnerabilities/09-closing-accounts/pinocchio",
     "vulnerabilities/10-duplicate-mutable-accounts/pinocchio",
     "vulnerabilities/11-insecure-randomness/pinocchio",
+    "vulnerabilities/12-sysvar-account-validation/pinocchio",
+    "vulnerabilities/13-account-reload-after-cpi/pinocchio",
+    "vulnerabilities/14-create-account-dos/pinocchio",
+    "vulnerabilities/15-owner-change-without-verification/pinocchio",
     "shared/pinocchio-utils",
 ]
 

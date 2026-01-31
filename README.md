@@ -57,6 +57,10 @@ cd vulnerabilities/01-missing-signer-check/anchor && anchor test
 | [09](./vulnerabilities/09-closing-accounts/) | Closing Accounts | Advanced | Improper account closure leaving lamports/data |
 | [10](./vulnerabilities/10-duplicate-mutable-accounts/) | Duplicate Mutable Accounts | Advanced | Same account passed multiple times as mutable |
 | [11](./vulnerabilities/11-insecure-randomness/) | Insecure Randomness | Advanced | Predictable on-chain randomness |
+| [12](./vulnerabilities/12-sysvar-account-validation/) | Sysvar Account Validation | Advanced | Using Clock/Instructions sysvar without address check |
+| [13](./vulnerabilities/13-account-reload-after-cpi/) | Account Reload After CPI | Advanced | Stale account data after CPI; no reload before checks |
+| [14](./vulnerabilities/14-create-account-dos/) | Create Account DoS | Intermediate | Pre-funded PDA blocks init (squatting/DoS) |
+| [15](./vulnerabilities/15-owner-change-without-verification/) | Owner Change Without Verification | Advanced | No owner check before/after CPI |
 
 ## Framework Comparison
 
@@ -81,6 +85,7 @@ solana-security-examples/
 ├── package.json                 # Node.js dependencies
 │
 ├── docs/                        # Documentation
+│   ├── FILE_TREE.md             # Canonical layout (instructions/, state, constants)
 │   ├── VULNERABILITY_INDEX.md   # Quick reference
 │   ├── FRAMEWORK_COMPARISON.md  # Anchor vs Pinocchio
 │   ├── ANCHOR_SECURITY.md       # Anchor security patterns
@@ -97,14 +102,15 @@ solana-security-examples/
 │   │   ├── README.md            # Vulnerability explanation
 │   │   ├── assets/
 │   │   │   └── illustration.svg
-│   │   ├── anchor/              # Anchor implementation
-│   │   └── pinocchio/           # Pinocchio implementation
+│   │   ├── anchor/              # Anchor: programs/*/src/{lib,state,errors,instructions/}
+│   ├── pinocchio/           # Pinocchio: src/{lib,constants,state,instructions/}
 │   └── ...
-│
 └── shared/                      # Shared utilities
     ├── anchor-utils/
     └── pinocchio-utils/
 ```
+
+Each example uses an `instructions/` folder for instruction logic, plus `state.rs` and (Pinocchio) `constants.rs` where applicable. See [docs/FILE_TREE.md](docs/FILE_TREE.md) for the canonical file tree.
 
 ## Test Output Example
 
@@ -121,9 +127,10 @@ Each vulnerability includes tests that demonstrate:
 Contributions are welcome! Please ensure:
 
 1. Each vulnerability has both Anchor and Pinocchio implementations
-2. Tests demonstrate both the exploit and the fix
-3. Code includes clear inline comments
-4. README follows the established template
+2. Structure follows the [canonical file tree](docs/FILE_TREE.md) (`instructions/` folder, `state.rs`, `constants` / `errors` where applicable)
+3. Tests demonstrate both the exploit and the fix
+4. Code includes clear inline comments
+5. README follows the established template
 
 ## Resources
 

@@ -1,0 +1,22 @@
+[package]
+name = "reload-after-cpi-anchor"
+version = "0.1.0"
+description = "Account Reload After CPI vulnerability in Anchor"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "reload_after_cpi_anchor"
+
+[features]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+default = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+
+[dependencies]
+anchor-lang = "^0.32.1"
+anchor-spl = "^0.32.1"
+spl-token = { version = "4.0", features = ["no-entrypoint"] }
